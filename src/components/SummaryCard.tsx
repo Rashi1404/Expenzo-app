@@ -14,7 +14,7 @@ export function SummaryCard({ title, amount, icon: Icon, variant = 'balance', hi
   const colorClasses = {
     income: 'text-success',
     expense: 'text-destructive',
-    balance: 'text-primary',
+    balance: amount < 0 ? 'text-destructive' : 'text-primary',  // Red if negative
   };
 
   return (
@@ -31,7 +31,7 @@ export function SummaryCard({ title, amount, icon: Icon, variant = 'balance', hi
       </CardHeader>
       <CardContent>
         <div className={cn('text-3xl font-bold', colorClasses[variant])}>
-          ₹{Math.abs(amount).toFixed(2)}
+          ₹{amount.toFixed(2)}
         </div>
       </CardContent>
     </Card>

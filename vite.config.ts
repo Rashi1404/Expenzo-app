@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 export default defineConfig({
   server: {
     host: "::",
-    port: 8080,
+    port: 3500,
   },
   plugins: [react()],
   resolve: {

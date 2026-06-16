@@ -82,7 +82,7 @@ export default function Auth() {
         description: "You've successfully signed in.",
       });
       
-      navigate('/');
+      navigate('/dashboard');
     } catch (error: any) {
       toast({
         title: "Sign in failed",
@@ -130,18 +130,43 @@ export default function Auth() {
     setPassword('demo123456');
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      // Try sign in first
+      const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
         email: 'demo@financetracker.com',
         password: 'demo123456',
       });
 
-      if (error) throw error;
+      if (!signInError && signInData.user) {
+        navigate('/dashboard');
+        return;
+      }
 
-      navigate('/');
+      // Auto-create demo user if doesn't exist
+      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
+        email: 'demo@financetracker.com',
+        password: 'demo123456',
+        options: {
+          data: { full_name: 'Demo User' },
+        },
+      });
+
+      if (signUpError && !signUpError.message.includes('already registered')) {
+        throw signUpError;
+      }
+
+      // Sign in after creation
+      const { error: finalError } = await supabase.auth.signInWithPassword({
+        email: 'demo@financetracker.com',
+        password: 'demo123456',
+      });
+
+      if (finalError) throw finalError;
+
+      navigate('/dashboard');
     } catch (error: any) {
       toast({
         title: "Demo login failed",
-        description: "Demo account may not be set up yet",
+        description: error.message,
         variant: "destructive",
       });
     } finally {
