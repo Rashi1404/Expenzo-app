@@ -117,8 +117,8 @@ expenzo/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Rashi1404/Expenzo_.git
-cd Expenzo_
+git clone https://github.com/Rashi1404/Expenzo-app.git
+cd Expenzo-app
 
 2. Install Dependencies
 
